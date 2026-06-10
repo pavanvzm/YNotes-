@@ -87,13 +87,13 @@ A cross-platform application (Web, iOS, and Android) that accepts a YouTube vide
 ## 🛠️ Tech Stack
 
 ### Frontend (Web & Mobile)
-- **Framework**: React Native with Expo SDK 50
+- **Framework**: React Native with Expo SDK 50 + Pure HTML/CSS/JS Web Interface
 - **Navigation**: Expo Router
 - **State Management**: React Hooks (useState, useCallback)
-- **Storage**: AsyncStorage for local caching
-- **Styling**: StyleSheet (React Native)
+- **Storage**: AsyncStorage for local caching, localStorage for web
+- **Styling**: StyleSheet (React Native), CSS3 (Web)
 - **Markdown Rendering**: react-native-markdown-display
-- **YouTube Player**: react-native-youtube-iframe
+- **YouTube Player**: react-native-youtube-iframe, YouTube Embed API (Web)
 
 ### Backend
 - **Framework**: Python FastAPI
@@ -234,7 +234,25 @@ The API will be available at:
 - **API Docs**: http://localhost:8000/docs
 - **Health Check**: http://localhost:8000/api/health
 
-### Start Frontend (Web)
+### Start Frontend (Web - Standalone HTML Page)
+
+```bash
+cd web
+python server.py
+```
+
+Access the web app at: http://localhost:3000/index.html
+
+The standalone web page will automatically open in your browser. It features:
+- Modern, responsive UI with gradient background
+- Real-time progress indicators during summarization
+- Embedded YouTube player with timestamp navigation
+- Copy, export (TXT/PDF), and history management features
+- Local storage for persistent history
+
+### Start Frontend (Web - Expo)
+
+Alternatively, you can use the Expo-based web interface:
 
 ```bash
 cd frontend
@@ -450,7 +468,7 @@ youtube-summarizer/
 │   ├── .env.example       # Environment template
 │   └── Dockerfile         # Container config
 │
-├── frontend/
+├── frontend/              # React Native (Expo) mobile app
 │   ├── app/               # Expo Router pages
 │   │   ├── _layout.tsx
 │   │   └── index.tsx
@@ -467,6 +485,10 @@ youtube-summarizer/
 │   ├── package.json       # Node dependencies
 │   ├── app.json           # Expo configuration
 │   └── tsconfig.json      # TypeScript config
+│
+├── web/                   # Standalone HTML/CSS/JS web interface
+│   ├── index.html         # Main web page with embedded styles and scripts
+│   └── server.py          # Simple Python HTTP server for local development
 │
 ├── docs/                  # Documentation
 ├── .gitignore             # Git ignore rules
